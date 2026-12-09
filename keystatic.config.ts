@@ -76,6 +76,7 @@ export default config({
           fields.object({
             label: fields.text({ label: 'Label' }),
             href: fields.text({ label: 'Link' }),
+            image: image('Badge image (optional, replaces the button)', 'site'),
           }),
           { label: 'Call-to-action buttons', itemLabel: (p) => p.fields.label.value }
         ),
@@ -93,6 +94,7 @@ export default config({
             lead: fields.text({ label: 'Lead' }),
             body: fields.text({ label: 'Body', multiline: true }),
             items: titledItems('Points'),
+            image: image('Image', 'home'),
           },
           { label: 'About' }
         ),

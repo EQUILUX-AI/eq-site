@@ -19,8 +19,12 @@ features:
     body: Monthly recognition of savings — up to 50%.
     image: /images/home/features/2/image.jpg
 ctas:
-  - label: Get Started Now
-    href: /get-started
+  - label: Download on the App Store
+    href: https://apps.apple.com/sg/app/equilux-ai/id6804937828
+    image: /images/site/app-store-badge.png
+  - label: Get it on Google Play
+    href: https://play.google.com/store/apps/details?id=com.equilux.client&hl=en_SG
+    image: /images/site/google-play-badge.png
 savings:
   heading: Up to 50% Savings on Monthly Energy
   image: /images/home/savings/image.webp
@@ -57,6 +61,7 @@ about:
       body: >-
         Enjoy lower monthly utility bills and a reduced carbon footprint without
         changing your daily habits.
+  image: /images/home/about/image.jpg
 faq:
   heading: Frequently Asked Questions
   items:

@@ -12,9 +12,15 @@ const { hero, features, ctas, savings, about, faq, contact } = home;
       <h1>{hero.heading}</h1>
       <p>{hero.subheading}</p>
       <div class="ctas">
-        {ctas.map((c, i) => (
-          <a class={i === 0 ? 'button' : 'button secondary'} href={c.href}>{c.label}</a>
-        ))}
+        {ctas.map((c, i) =>
+          c.image ? (
+            <a class="store-badge" href={c.href} target="_blank" rel="noopener">
+              <img src={c.image} alt={c.label} />
+            </a>
+          ) : (
+            <a class={i === 0 ? 'button' : 'button secondary'} href={c.href}>{c.label}</a>
+          )
+        )}
       </div>
     </div>
   </section>
@@ -42,13 +48,16 @@ const { hero, features, ctas, savings, about, faq, contact } = home;
   </section>
 
   <section class="band">
-    <div class="container">
-      <h2>{about.heading}</h2>
-      <p class="lead">{about.lead}</p>
-      <p>{about.body}</p>
-      <ul class="points">
-        {about.items.map((p) => <li><strong>{p.title}:</strong> {p.body}</li>)}
-      </ul>
+    <div class="container split">
+      <div>
+        <h2>{about.heading}</h2>
+        <p class="lead">{about.lead}</p>
+        <p>{about.body}</p>
+        <ul class="points">
+          {about.items.map((p) => <li><strong>{p.title}:</strong> {p.body}</li>)}
+        </ul>
+      </div>
+      {about.image && <img src={about.image} alt="" loading="lazy" />}
     </div>
   </section>
 

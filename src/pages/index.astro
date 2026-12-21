@@ -4,9 +4,37 @@ import { reader } from '../lib/reader';
 
 const home = await reader.singletons.home.readOrThrow();
 const { hero, features, ctas, savings, about, faq, contact } = home;
+const settings = await reader.singletons.settings.readOrThrow();
+const site = Astro.site!;
+
+// ACRA Unique Entity Number.
+const UEN = '202634804K';
+
+// Organization structured data so search engines tie the registered entity to this domain.
+// Legal name and UEN as registered with ACRA; address matches the Privacy Policy.
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': new URL('/#organization', site).href,
+  name: settings.siteName,
+  legalName: 'EQUILUX AI PTE. LTD.',
+  url: site.href,
+  ...(settings.logo && { logo: new URL(settings.logo, site).href }),
+  description: settings.description,
+  ...(UEN && { identifier: { '@type': 'PropertyValue', propertyID: 'UEN', value: UEN } }),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '3A Pasir Ris Drive 6, #03-29 VIDACITY',
+    addressLocality: 'Singapore',
+    postalCode: '519422',
+    addressCountry: 'SG',
+  },
+  sameAs: ctas.filter((c) => /^https?:/.test(c.href)).map((c) => c.href),
+};
 ---
 
-<Base>
+<Base title="AI Energy Optimization for Solar Homes in Singapore">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(organization).replace(/</g, '\\u003c')} />
   <section class="hero" style={hero.image ? `--hero-image: url('${hero.image}')` : undefined}>
     <div class="hero-inner">
       <h1>{hero.heading}</h1>

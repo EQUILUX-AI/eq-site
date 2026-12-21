@@ -8,6 +8,8 @@ import keystatic from '@keystatic/astro';
 
 // https://astro.build/config
 export default defineConfig({
+  // Canonical origin (equilux-ai.com 308-redirects here). Used for absolute URLs in meta/JSON-LD.
+  site: 'https://www.equilux-ai.com',
   // Pages are prerendered; only /keystatic and /api/keystatic run as functions.
   output: 'static',
   integrations: [react(), markdoc(), keystatic()],

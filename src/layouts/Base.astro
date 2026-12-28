@@ -6,12 +6,18 @@ import { reader } from '../lib/reader';
 interface Props {
   title?: string;
   description?: string;
+  /** Full <title>, used as is instead of `title | site name`. */
+  fullTitle?: string;
+  /** Keep the page out of search results (app deep links, 404). */
+  noindex?: boolean;
 }
 
 const settings = await reader.singletons.settings.readOrThrow();
-const { title, description = settings.description } = Astro.props;
+const { title, description = settings.description, noindex = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const fullTitle = title ? `${title} | ${settings.siteName}` : settings.siteName;
+const fullTitle = Astro.props.fullTitle ?? (title ? `${title} | ${settings.siteName}` : settings.siteName);
+// One address per page: production domain, no trailing slash.
+const canonical = new URL(path, Astro.site).href;
 const home = await reader.singletons.home.readOrThrow();
 // og:image must be absolute, so it needs `site` set in astro.config.mjs.
 const ogImage = Astro.site && home.hero.image ? new URL(home.hero.image, Astro.site).href : null;
@@ -27,8 +33,10 @@ const ogImage = Astro.site && home.hero.image ? new URL(home.hero.image, Astro.s
     <link rel="icon" type="image/png" href="/favicon.png" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={settings.siteName} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     {ogImage && <meta property="og:image" content={ogImage} />}

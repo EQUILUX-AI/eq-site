@@ -6,7 +6,10 @@ const page = await reader.singletons.getStarted.readOrThrow();
 const embedUrl = page.formUrl ? `${page.formUrl}?embedded=true` : null;
 ---
 
-<Base title={page.heading}>
+<Base
+  title="Get Started"
+  description="Register your home with Equilux AI to start saving on energy from your solar, EV charger and air-conditioning."
+>
   <section class="container narrow">
     <h1>{page.heading}</h1>
     {embedUrl && (

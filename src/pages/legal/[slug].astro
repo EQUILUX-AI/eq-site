@@ -12,7 +12,7 @@ const { doc } = Astro.props;
 const { Content } = await render(doc);
 ---
 
-<Base title={doc.data.title}>
+<Base title={doc.data.title} description={`${doc.data.title} for the Equilux AI app and website.`}>
   <article class="container narrow prose">
     <h1>{doc.data.title}</h1>
     <p><time datetime={doc.data.lastUpdated.toISOString().slice(0, 10)}>Last updated {formatDate(doc.data.lastUpdated)}</time></p>

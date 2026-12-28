@@ -11,7 +11,7 @@ const deleteHref = `mailto:${contact.email}?${new URLSearchParams({
 }).toString().replace(/\+/g, '%20')}`;
 ---
 
-<Base title={page.heading}>
+<Base title={page.heading} description={page.intro}>
   <section class="container narrow">
     <h1>{page.heading}</h1>
     <p class="lead">{page.intro}</p>

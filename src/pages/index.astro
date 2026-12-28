@@ -45,7 +45,7 @@ const website = {
 const jsonLd = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c');
 ---
 
-<Base fullTitle={`${settings.siteName} | Energy Optimization for Solar Homes in Singapore`}>
+<Base fullTitle={`${settings.siteName} | Energy Optimization Platform in Singapore`}>
   <script slot="head" type="application/ld+json" set:html={jsonLd(website)} />
   <script slot="head" type="application/ld+json" set:html={jsonLd(organization)} />
   <section class="hero" style={hero.image ? `--hero-image: url('${hero.image}')` : undefined}>

@@ -13,7 +13,7 @@ const { Content } = await render(tip);
 ---
 
 <Base title={tip.data.title} description={tipDescription(tip)}>
-  <article class="container narrow prose">
+  <article class="container text-page prose">
     <p class="eyebrow"><a href="/energy-tips">Energy Tips</a></p>
     <h1>{tip.data.title}</h1>
     {tip.data.subtitle && <p class="lead">{tip.data.subtitle}</p>}

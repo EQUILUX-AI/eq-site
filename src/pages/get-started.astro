@@ -12,7 +12,7 @@ const { ctas, contact } = await reader.singletons.home.readOrThrow();
   title="Get Started"
   description="Download the Equilux AI app or chat with us to start saving on energy at your home or business."
 >
-  <section class="container narrow">
+  <section class="container text-page">
     <h1>{page.heading}</h1>
     <p class="lead">{page.intro}</p>
     <div class="ctas start">
@@ -25,7 +25,7 @@ const { ctas, contact } = await reader.singletons.home.readOrThrow();
     <p><ChatButton fallback="#contact" /></p>
   </section>
 
-  <section class="container narrow contact" id="contact">
+  <section class="container text-page contact" id="contact">
     <h2>{contact.heading}</h2>
     <p>📞 <a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></p>
     <p>✉️ <a href={`mailto:${contact.email}`}>{contact.email}</a></p>

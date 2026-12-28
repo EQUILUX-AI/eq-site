@@ -98,7 +98,8 @@ h1, h2, h3 { line-height: 1.2; }
 /* Get Started */
 .ctas.start { justify-content: flex-start; }
 
-/* Legal pages */
+/* Legal pages: line up with the header, but keep text lines short enough to read. */
+.legal > * { max-width: 728px; }
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.9rem; margin: 1.5rem 0; }
 .prose th, .prose td { border: 1px solid #e3e9f1; padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
 .prose th { background: var(--band); }

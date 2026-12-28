@@ -34,6 +34,6 @@ The deployed `/api/keystatic` routes return 500 until the env vars below are set
 
 `<domain>` must be the stable production domain (e.g. `equilux-ai.com` or the project's `*.vercel.app` alias), not a per-deployment `eq-site-<hash>-…vercel.app` URL.
 
-## Forms
+## Live chat
 
-"Get Started" embeds the existing Google Form (URL editable in Keystatic), so responses keep going to the same Google Sheet.
+The Crisp chat button loads on every page except the `/app` deep links, whose URLs can carry one-time codes. The Crisp Website ID is in Site settings in Keystatic; clear it to turn chat off. Button colour and side are set in the Crisp dashboard.

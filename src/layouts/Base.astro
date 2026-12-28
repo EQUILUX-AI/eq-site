@@ -16,6 +16,8 @@ const settings = await reader.singletons.settings.readOrThrow();
 const { title, description = settings.description, noindex = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const fullTitle = Astro.props.fullTitle ?? (title ? `${title} | ${settings.siteName}` : settings.siteName);
+// App deep links can carry one-time codes in the URL, so keep third-party chat off them.
+const crispWebsiteId = /^\/app(\/|$)/.test(path) ? null : settings.crispWebsiteId;
 // One address per page: production domain, no trailing slash.
 const canonical = new URL(path, Astro.site).href;
 const home = await reader.singletons.home.readOrThrow();
@@ -42,6 +44,13 @@ const ogImage = Astro.site && home.hero.image ? new URL(home.hero.image, Astro.s
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
     <slot name="head" />
+    {crispWebsiteId && (
+      <script is:inline define:vars={{ crispWebsiteId }}>
+        window.$crisp = [];
+        window.CRISP_WEBSITE_ID = crispWebsiteId;
+      </script>
+      <script is:inline async src="https://client.crisp.chat/l.js"></script>
+    )}
   </head>
   <body>
     <header class="site-header">

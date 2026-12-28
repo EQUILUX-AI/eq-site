@@ -48,6 +48,11 @@ export default config({
           }),
           { label: 'Navigation', itemLabel: (p) => p.fields.label.value }
         ),
+        crispWebsiteId: fields.text({
+          label: 'Crisp Website ID',
+          description: 'Shows the Crisp chat button on the site. Leave empty to turn chat off.',
+          validation: { pattern: { regex: /^([0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12})?$/, message: 'Must be a Crisp Website ID, or empty.' } },
+        }),
         footer: fields.text({ label: 'Footer text' }),
       },
     }),
@@ -128,10 +133,7 @@ export default config({
       format: { data: 'yaml' },
       schema: {
         heading: fields.text({ label: 'Heading' }),
-        formUrl: fields.url({
-          label: 'Google Form URL',
-          description: 'The form’s /viewform link; it is embedded on the page.',
-        }),
+        intro: fields.text({ label: 'Intro', multiline: true }),
       },
     }),
     support: singleton({

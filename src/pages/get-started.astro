@@ -3,22 +3,42 @@ import Base from '../layouts/Base.astro';
 import { reader } from '../lib/reader';
 
 const page = await reader.singletons.getStarted.readOrThrow();
-const embedUrl = page.formUrl ? `${page.formUrl}?embedded=true` : null;
+const { crispWebsiteId } = await reader.singletons.settings.readOrThrow();
+// App store links and contact details are shared with the home page.
+const { ctas, contact } = await reader.singletons.home.readOrThrow();
 ---
 
 <Base
   title="Get Started"
-  description="Register with Equilux AI to start saving on energy at your home or business."
+  description="Download the Equilux AI app or chat with us to start saving on energy at your home or business."
 >
   <section class="container narrow">
     <h1>{page.heading}</h1>
-    {embedUrl && (
-      <iframe class="form-embed" src={embedUrl} title="Customer Registration Form" loading="lazy">
-        Loading…
-      </iframe>
-    )}
-    {page.formUrl && (
-      <p><a href={page.formUrl} target="_blank" rel="noopener">Open the form in a new window</a></p>
-    )}
+    <p class="lead">{page.intro}</p>
+    <div class="ctas start">
+      {ctas.filter((c) => c.image).map((c) => (
+        <a class="store-badge" href={c.href} target="_blank" rel="noopener">
+          <img src={c.image} alt={c.label} />
+        </a>
+      ))}
+    </div>
+    {crispWebsiteId && <p><a class="button" href="#contact" data-open-chat>Chat with us</a></p>}
+  </section>
+
+  <section class="container narrow contact" id="contact">
+    <h2>{contact.heading}</h2>
+    <p>📞 <a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></p>
+    <p>✉️ <a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+    <p>📍 {contact.address}</p>
   </section>
 </Base>
+
+<script>
+  // Opens the Crisp chat. If Crisp hasn't loaded (e.g. blocked), the link goes to the contact details.
+  document.querySelector('[data-open-chat]')?.addEventListener('click', (event) => {
+    const crisp = (window as any).$crisp;
+    if (typeof crisp?.is !== 'function') return;
+    event.preventDefault();
+    crisp.push(['do', 'chat:open']);
+  });
+</script>

@@ -1,0 +1,34 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import HelpContact from '../../components/HelpContact.astro';
+import { getHelpSections } from '../../lib/help';
+
+export async function getStaticPaths() {
+  const sections = await getHelpSections();
+  const articles = sections.flatMap((s) => s.articles.map((article) => ({ article, section: s.label })));
+  return articles.map(({ article, section }, i) => ({
+    params: { slug: article.id },
+    props: { article, section, next: articles[i + 1]?.article },
+  }));
+}
+
+const { article, section, next } = Astro.props;
+const { Content } = await render(article);
+---
+
+<Base title={article.data.title} description={article.data.summary}>
+  <div class="container narrow">
+    <article class="prose">
+      <p class="eyebrow"><a href="/help">Help</a> · {section}</p>
+      <h1>{article.data.title}</h1>
+      <p class="lead">{article.data.summary}</p>
+      <Content />
+    </article>
+    <HelpContact />
+    <nav class="tip-nav">
+      <a href="/help">← All help</a>
+      {next && <a href={`/help/${next.id}`}>Next: {next.data.title} →</a>}
+    </nav>
+  </div>
+</Base>

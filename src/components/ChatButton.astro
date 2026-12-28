@@ -1,0 +1,25 @@
+---
+import { reader } from '../lib/reader';
+
+interface Props {
+  /** Where the button goes when Crisp hasn't loaded, e.g. it's blocked. */
+  fallback: string;
+}
+
+const { fallback } = Astro.props;
+const { crispWebsiteId } = await reader.singletons.settings.readOrThrow();
+---
+
+{crispWebsiteId && <a class="button" href={fallback} data-open-chat>Chat with us</a>}
+
+<script>
+  // Opens the Crisp chat. If Crisp hasn't loaded, the link goes to its fallback.
+  document.querySelectorAll('[data-open-chat]').forEach((button) =>
+    button.addEventListener('click', (event) => {
+      const crisp = (window as any).$crisp;
+      if (typeof crisp?.is !== 'function') return;
+      event.preventDefault();
+      crisp.push(['do', 'chat:open']);
+    })
+  );
+</script>

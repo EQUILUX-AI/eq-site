@@ -3,7 +3,7 @@
 Equilux AI marketing site (port of the Google Sites page). Astro + Keystatic, deployed on Vercel.
 
 - Pages are prerendered static HTML.
-- Content lives in the repo: `src/content/*.yaml` (Home, Get Started, Site settings) and `src/content/tips/*.mdoc` (Energy Tips). Images in `public/images/`.
+- Content lives in the repo: `src/content/*.yaml` (Home, Get Started, Site settings), `src/content/tips/*.mdoc` (Energy Tips) and `src/content/help/*.mdoc` (Help articles, plain Markdown; sections are in `src/lib/help-categories.ts`). Images in `public/images/`.
 - Editing UI at `/keystatic`. Locally it writes to disk; in production it commits to GitHub (`EQUILUX-AI/eq-site`), which triggers a Vercel redeploy.
 
 ## Develop

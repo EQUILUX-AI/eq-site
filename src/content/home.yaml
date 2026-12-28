@@ -2,7 +2,7 @@ hero:
   heading: The Platform for Energy Optimization
   subheading: |-
     Physical AI that autonomously optimizes energy
-    devices so solar properties keep more power and pay less.
+    devices so homes and businesses use less and pay less.
   image: /images/home/hero/image.jpg
 features:
   - heading: One Unified View
@@ -31,23 +31,23 @@ savings:
   items:
     - title: Zero Setup Hassle
       body: >-
-        Integrates seamlessly with your existing solar panels, EV charger, and
-        smart appliances.
+        Integrates seamlessly with your existing air-conditioning, EV chargers,
+        smart devices, and solar panels if you have them.
     - title: Automated Peak Shifting
       body: >-
-        Automatically runs high-energy appliances during peak solar generation
-        or off-peak tariff hours.
+        Automatically runs high-energy equipment during off-peak tariff hours,
+        or during peak generation if you have solar.
     - title: Predictive Weather Optimization
       body: >-
-        Forecasts solar generation based on real-time weather data to maximize
-        self-consumption.
+        For sites with solar, forecasts generation from real-time weather data
+        to maximize self-consumption.
 about:
   heading: About Us
   lead: SUSTAINABLE ENERGY. INTELLIGENTLY MANAGED.
   body: >-
     As electricity rates rise, home and building owners face constant pressure
     to manage energy costs. Equilux AI combines adaptive technology with simple,
-    human-centered design to automate your home energy ecosystem.
+    human-centered design to automate your energy ecosystem.
   items:
     - title: Continuous Learning
       body: >-
@@ -55,8 +55,8 @@ about:
         in real time.
     - title: Maximum Efficiency
       body: >-
-        Achieve perfect equilibrium between your solar output, energy
-        consumption, and grid draw.
+        Achieve perfect equilibrium between your energy consumption, grid draw,
+        and any solar output.
     - title: Effortless Savings
       body: >-
         Enjoy lower monthly utility bills and a reduced carbon footprint without
@@ -65,17 +65,18 @@ about:
 faq:
   heading: Frequently Asked Questions
   items:
-    - question: Do I need solar panels or a home battery to use Equilux AI?
+    - question: Do I need solar panels or a battery to use Equilux AI?
       answer: >-
-        While Equilux AI delivers maximum savings to homes with solar and
-        battery storage, our smart load-shifting capabilities can also optimize
-        standard grid-connected homes during off-peak tariff hours.
+        No. Equilux AI delivers maximum savings at sites with solar and battery
+        storage, but our smart load-shifting capabilities can also optimize
+        standard grid-connected homes and businesses during off-peak tariff
+        hours.
     - question: How hard is it to set up?
       answer: >-
         Installation takes under an hour with no major electrical rewiring
         required. Our software connects directly to your existing smart meters
-        and smart home devices.
-    - question: Will the AI disrupt my home routine?
+        and smart devices.
+    - question: Will the AI disrupt my daily routine?
       answer: >-
         Not at all. You maintain full manual control through our app at any
         time, while the system works quietly in the background to minimize

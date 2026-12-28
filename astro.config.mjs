@@ -5,6 +5,7 @@ import react from '@astrojs/react';
 import vercel from '@astrojs/vercel';
 import markdoc from '@astrojs/markdoc';
 import keystatic from '@keystatic/astro';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
@@ -12,7 +13,22 @@ export default defineConfig({
   site: 'https://www.equilux-ai.com',
   // Pages are prerendered; only /keystatic and /api/keystatic run as functions.
   output: 'static',
-  integrations: [react(), markdoc(), keystatic()],
+  integrations: [
+    react(),
+    markdoc(),
+    keystatic(),
+    sitemap({
+      // Leave out app deep-link pages (noindex), the editor, and the old-URL redirects.
+      filter: (page) =>
+        !/^\/(app|keystatic|privacy-policy|terms-conditions)(\/|$)/.test(new URL(page).pathname),
+      // Match the canonical URLs and internal links, which have no trailing slash.
+      serialize: (item) => {
+        const url = new URL(item.url);
+        url.pathname = url.pathname.replace(/(.)\/$/, '$1');
+        return { ...item, url: url.href };
+      },
+    }),
+  ],
   adapter: vercel(),
   fonts: [
     {

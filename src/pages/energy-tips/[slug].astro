@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getSortedTips, formatDate } from '../../lib/tips';
+import { getSortedTips, formatDate, tipDescription } from '../../lib/tips';
 
 export async function getStaticPaths() {
   const tips = await getSortedTips();
@@ -12,7 +12,7 @@ const { tip, next } = Astro.props;
 const { Content } = await render(tip);
 ---
 
-<Base title={tip.data.title} description={tip.data.subtitle}>
+<Base title={tip.data.title} description={tipDescription(tip)}>
   <article class="container narrow prose">
     <p class="eyebrow"><a href="/energy-tips">Energy Tips</a></p>
     <h1>{tip.data.title}</h1>

@@ -31,10 +31,23 @@ const organization = {
   },
   sameAs: ctas.filter((c) => /^https?:/.test(c.href)).map((c) => c.href),
 };
+
+// Google reads the site name shown above each result from WebSite data on the home page.
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': new URL('/#website', site).href,
+  name: settings.siteName,
+  alternateName: ['Equilux', 'equilux-ai.com'],
+  url: site.href,
+  publisher: { '@id': organization['@id'] },
+};
+const jsonLd = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c');
 ---
 
-<Base title="AI Energy Optimization for Solar Homes in Singapore">
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(organization).replace(/</g, '\\u003c')} />
+<Base fullTitle={`${settings.siteName} | Energy Optimization Platform in Singapore`}>
+  <script slot="head" type="application/ld+json" set:html={jsonLd(website)} />
+  <script slot="head" type="application/ld+json" set:html={jsonLd(organization)} />
   <section class="hero" style={hero.image ? `--hero-image: url('${hero.image}')` : undefined}>
     <div class="hero-inner">
       <h1>{hero.heading}</h1>

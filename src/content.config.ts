@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { helpCategories, type HelpCategory } from './lib/help-categories';
 
 // Energy Tips articles, edited in Keystatic (collection `tips`).
 const tips = defineCollection({
@@ -21,4 +22,15 @@ const legal = defineCollection({
   }),
 });
 
-export const collections = { tips, legal };
+// Help articles, edited in Keystatic (collection `help`).
+const help = defineCollection({
+  loader: glob({ pattern: '**/*.mdoc', base: './src/content/help' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    category: z.enum(helpCategories.map((c) => c.value) as [HelpCategory, ...HelpCategory[]]),
+    order: z.number().int(),
+  }),
+});
+
+export const collections = { tips, legal, help };

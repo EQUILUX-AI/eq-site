@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import HelpContact from '../../components/HelpContact.astro';
+import { getHelpSections } from '../../lib/help';
+
+const sections = await getHelpSections();
+---
+
+<Base
+  title="Help"
+  description="How to set up the Equilux AI app, connect your aircon, EV charger, solar and meter, and fix common problems."
+>
+  <div class="container narrow">
+    <h1>Help</h1>
+    <p class="lead">How to set up and use the Equilux AI app.</p>
+    {sections.map((section) => (
+      <section class="help-section" id={section.value}>
+        <h2>{section.label}</h2>
+        <ul class="tip-list">
+          {section.articles.map((article) => (
+            <li>
+              <a href={`/help/${article.id}`}>
+                <h3>{article.data.title}</h3>
+                <p>{article.data.summary}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <HelpContact />
+  </div>
+</Base>

@@ -1,4 +1,5 @@
 import { config, fields, singleton, collection } from '@keystatic/core';
+import { helpCategories } from './src/lib/help-categories';
 
 const image = (label: string, dir: string) =>
   fields.image({
@@ -23,7 +24,7 @@ export default config({
   ui: {
     brand: { name: 'Equilux AI' },
     navigation: {
-      Pages: ['home', 'getStarted', 'support', 'tips', 'legal'],
+      Pages: ['home', 'getStarted', 'support', 'help', 'tips', 'legal'],
       Site: ['settings'],
     },
   },
@@ -166,6 +167,35 @@ export default config({
         content: fields.markdoc({
           label: 'Content',
           options: { image: { directory: 'public/images/tips', publicPath: '/images/tips/' } },
+        }),
+      },
+    }),
+    help: collection({
+      label: 'Help articles',
+      slugField: 'title',
+      path: 'src/content/help/*',
+      format: { contentField: 'content' },
+      schema: {
+        title: fields.slug({ name: { label: 'Title' } }),
+        summary: fields.text({
+          label: 'Summary',
+          description: 'Shown on the Help page and in search results.',
+          validation: { isRequired: true },
+        }),
+        category: fields.select({
+          label: 'Section',
+          options: helpCategories,
+          defaultValue: 'getting-started',
+        }),
+        order: fields.integer({
+          label: 'Order in section',
+          description: 'Lower numbers come first.',
+          defaultValue: 1,
+          validation: { isRequired: true },
+        }),
+        content: fields.markdoc({
+          label: 'Content',
+          options: { image: { directory: 'public/images/help', publicPath: '/images/help/' } },
         }),
       },
     }),

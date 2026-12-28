@@ -6,8 +6,8 @@ faq:
   - question: My email verification link has expired. What should I do?
     answer: Request a new verification email from the Equilux app, then open the new link on your phone.
   - question: Which devices and providers can I connect?
-    answer: Equilux AI currently works with SP Group smart meters, Huawei FusionSolar inverters, Daikin, Mitsubishi Electric, Panasonic and Tuya air-conditioners, Wallbox EV chargers and Tesla vehicles. You can connect them from the app.
+    answer: Equilux AI works with SP Group smart meters, Huawei FusionSolar inverters, Daikin air-conditioners, Wallbox EV chargers, Tesla and BYD cars, and Smart Life and Tuya devices. Most other air-conditioners connect through a smart remote box. You can connect them from the app.
   - question: A device isn't showing data or responding. What can I try?
-    answer: Check that the device is online in its own manufacturer's app, then disconnect and reconnect the provider account in the Equilux app. If it still isn't working, contact us with the device and provider name.
+    answer: Check that the device is online in its own manufacturer's app, then open All devices in the Equilux app and sign in again if it asks you to. If it still isn't working, contact us with the device and provider name.
   - question: How do I delete my account?
     answer: Use the "Request account deletion" button below, sending the email from the address registered to your account. We will delete or anonymise your data as described in our Privacy Policy.

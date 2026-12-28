@@ -5,6 +5,9 @@ nav:
   - label: Energy Tips
     href: /energy-tips
     button: false
+  - label: Help
+    href: /help
+    button: false
   - label: Get Started
     href: /get-started
     button: true

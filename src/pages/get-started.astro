@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import ChatButton from '../components/ChatButton.astro';
 import { reader } from '../lib/reader';
 
 const page = await reader.singletons.getStarted.readOrThrow();
-const { crispWebsiteId } = await reader.singletons.settings.readOrThrow();
 // App store links and contact details are shared with the home page.
 const { ctas, contact } = await reader.singletons.home.readOrThrow();
 ---
@@ -22,7 +22,7 @@ const { ctas, contact } = await reader.singletons.home.readOrThrow();
         </a>
       ))}
     </div>
-    {crispWebsiteId && <p><a class="button" href="#contact" data-open-chat>Chat with us</a></p>}
+    <p><ChatButton fallback="#contact" /></p>
   </section>
 
   <section class="container narrow contact" id="contact">
@@ -32,13 +32,3 @@ const { ctas, contact } = await reader.singletons.home.readOrThrow();
     <p>📍 {contact.address}</p>
   </section>
 </Base>
-
-<script>
-  // Opens the Crisp chat. If Crisp hasn't loaded (e.g. blocked), the link goes to the contact details.
-  document.querySelector('[data-open-chat]')?.addEventListener('click', (event) => {
-    const crisp = (window as any).$crisp;
-    if (typeof crisp?.is !== 'function') return;
-    event.preventDefault();
-    crisp.push(['do', 'chat:open']);
-  });
-</script>

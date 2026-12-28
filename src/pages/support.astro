@@ -15,6 +15,7 @@ const deleteHref = `mailto:${contact.email}?${new URLSearchParams({
   <section class="container narrow">
     <h1>{page.heading}</h1>
     <p class="lead">{page.intro}</p>
+    <p>For step-by-step guides, see <a href="/help">Help</a>.</p>
     {page.faq.map((q) => (
       <details class="faq">
         <summary>{q.question}</summary>
@@ -33,7 +34,7 @@ const deleteHref = `mailto:${contact.email}?${new URLSearchParams({
     <p><a class="button" href={deleteHref}>Request account deletion</a></p>
   </section>
 
-  <section class="container narrow contact">
+  <section class="container narrow contact" id="contact">
     <h2>{contact.heading}</h2>
     <p>📞 <a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></p>
     <p>✉️ <a href={`mailto:${contact.email}`}>{contact.email}</a></p>
